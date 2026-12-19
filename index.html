@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f5ef">
+  <meta name="description" content="A personal profile card for Ashok Kumar A, Front-End Developer.">
+  <title>Ashok Kumar A | Front-End Developer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page: #f7f5ef;
+      --card: #fffefa;
+      --ink: #102b4e;
+      --muted: #63758c;
+      --line: #e5e3dc;
+      --accent: #174b7a;
+      --accent-soft: #eaf0f5;
+      --shadow: 0 24px 70px rgba(16, 43, 78, .14);
+    }
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page: #0b1726;
+      --card: #12253a;
+      --ink: #f5f1e8;
+      --muted: #b0c0d1;
+      --line: #2a4058;
+      --accent: #8fc5e8;
+      --accent-soft: #1d3852;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .36);
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 28px 18px;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 15% 15%, rgba(23, 75, 122, .14), transparent 34%),
+        radial-gradient(ellipse at 90% 85%, rgba(155, 186, 204, .2), transparent 30%),
+        var(--page);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      transition: background-color .25s ease, color .25s ease;
+    }
+    .card { width: min(100%, 460px); perspective: 1200px; }
+    .card-inner {
+      position: relative;
+      height: auto;
+      transform-style: preserve-3d;
+      transition: transform .7s cubic-bezier(.2,.75,.25,1), height .35s ease;
+    }
+    .card.is-flipped .card-inner { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      inset: 0 auto auto 0;
+      width: 100%;
+      overflow: hidden;
+      padding: 34px;
+      border: 1px solid var(--line);
+      border-radius: 26px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      backface-visibility: hidden;
+      transition: background-color .25s ease, border-color .25s ease;
+    }
+    .card-face::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 5px;
+      background: linear-gradient(90deg, var(--accent), #b4cbd8);
+    }
+    .card-back { transform: rotateY(180deg); }
+    .topline { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
+    .brand { color: var(--muted); font-size: .76rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+      padding: 0 13px; border: 1px solid var(--line); border-radius: 999px;
+      color: var(--ink); background: transparent; font: inherit; font-size: .82rem; font-weight: 650;
+      cursor: pointer; transition: background .2s ease, border-color .2s ease;
+    }
+    .theme-toggle:hover { background: var(--accent-soft); border-color: var(--accent); }
+    .theme-toggle:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .avatar {
+      width: 82px; height: 82px; display: grid; place-items: center; margin-bottom: 22px;
+      border-radius: 24px; color: white; background: linear-gradient(140deg, #174b7a, #7899ad);
+      font-size: 1.8rem; font-weight: 800; letter-spacing: -.06em;
+      box-shadow: 0 10px 24px rgba(16, 43, 78, .24);
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 7vw, 2.35rem); line-height: 1.12; letter-spacing: -.055em; }
+    .role { margin: 9px 0 0; color: var(--accent); font-size: 1rem; font-weight: 700; }
+    .location { margin: 8px 0 25px; color: var(--muted); font-size: .9rem; }
+    .divider { height: 1px; margin: 0 0 22px; background: var(--line); }
+    h2 { margin: 0 0 13px; color: var(--muted); font-size: .72rem; letter-spacing: .13em; text-transform: uppercase; }
+    .card-actions { display: flex; justify-content: flex-end; margin: 20px 0 0; }
+    .view-more, .download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 0 17px; border: 0; border-radius: 12px;
+      color: #fff; background: #174b7a; font: inherit; font-size: .9rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; transition: transform .2s ease, background .2s ease;
+    }
+    [data-theme="dark"] .view-more, [data-theme="dark"] .download { color: #0b1726; background: #8fc5e8; }
+    .view-more:hover, .download:hover { transform: translateY(-2px); }
+    .front-content { display: flex; flex-direction: column; }
+    .back-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .back-heading h1 { font-size: 1.6rem; }
+    .back-heading .brand { margin-top: 5px; }
+    .back-controls { display: flex; gap: 8px; }
+    .small-button { min-height: 38px; padding: 0 12px; }
+    .accordion { border-top: 1px solid var(--line); }
+    .accordion:last-of-type { border-bottom: 1px solid var(--line); }
+    .accordion summary { display: flex; justify-content: space-between; gap: 12px; padding: 15px 2px; color: var(--ink); cursor: pointer; font-weight: 700; list-style: none; }
+    .accordion summary::-webkit-details-marker { display: none; }
+    .accordion summary::after { content: "›"; color: var(--accent); font-size: 1.35rem; line-height: 1; transition: transform .2s ease; }
+    .accordion[open] summary::after { transform: rotate(90deg); }
+    .accordion-content { padding: 0 2px 16px; color: var(--muted); font-size: .87rem; line-height: 1.6; }
+    .accordion-content p { margin: 0 0 11px; }
+    .accordion-content h3 { margin: 15px 0 5px; color: var(--ink); font-size: .9rem; }
+    .accordion-content ul { margin: 5px 0 12px; padding-left: 19px; }
+    .accordion-content li { padding-left: 2px; margin: 3px 0; }
+    .download-row { display: flex; justify-content: flex-end; margin-top: 18px; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+    .links a { color: var(--muted); font-size: .86rem; font-weight: 650; text-decoration: none; }
+    .links a:hover { color: var(--accent); }
+    .links .primary { color: var(--accent); }
+    @media (max-width: 420px) {
+      .card-face { padding: 26px 22px; border-radius: 22px; }
+      .topline { margin-bottom: 28px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="card" id="profileCard" aria-label="Ashok Kumar A profile card">
+    <div class="card-inner">
+      <section class="card-face card-front" aria-labelledby="name">
+        <div class="topline">
+          <span class="brand">Personal profile</span>
+          <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+            <span id="themeIcon" aria-hidden="true">☾</span><span id="themeLabel">Dark mode</span>
+          </button>
+        </div>
+        <div class="front-content">
+          <div class="avatar" aria-hidden="true">AK</div>
+          <h1 id="name">Ashok Kumar A</h1>
+          <p class="role">Front-End Developer</p>
+          <p class="location">Palakkad, Kerala, India</p>
+          <div class="divider"></div>
+          <nav class="links" aria-label="Profile links">
+            <a class="primary" href="https://ashokkumarportfolio-psi.vercel.app/" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>
+            <a href="https://github.com/ashokpkd" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <a href="https://linkedin.com/in/ashokkumara1999" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </nav>
+          <div class="card-actions">
+            <button class="view-more" id="viewMore" type="button" aria-label="View more profile details">View more</button>
+          </div>
+        </div>
+      </section>
+      <section class="card-face card-back" aria-labelledby="cvHeading" aria-hidden="true" inert>
+        <div class="back-heading">
+          <div><h1 id="cvHeading">CV overview</h1><span class="brand">Ashok Kumar A</span></div>
+          <div class="back-controls">
+            <button class="theme-toggle small-button" id="themeToggleBack" type="button" aria-label="Switch to dark mode" aria-pressed="false"><span id="themeIconBack" aria-hidden="true">☾</span></button>
+            <button class="theme-toggle small-button" id="backButton" type="button" aria-label="Return to profile card">↩</button>
+          </div>
+        </div>
+        <details class="accordion">
+          <summary>About</summary>
+          <div class="accordion-content">
+            <p>Software engineer with 3+ years of experience shipping production web platforms end to end, from React front ends to Node.js/Fastify services and PostgreSQL/MySQL data layers. Experienced in multi-tenant design, RBAC, real-time data interfaces and front-end performance, with ownership from architecture to release.</p>
+            <p><strong>Location:</strong> Palakkad, Kerala, India</p>
+            <h3>Education</h3>
+            <ul><li>B.Tech, Electronics and Communications Engineering — NSS College of Engineering, Palakkad (2016–2020)</li><li>MERN Stack Developer Training — Luminar Technolab, Kochi (Mar–Sep 2022)</li></ul>
+            <h3>Selected projects</h3>
+            <ul><li><strong>Multi-Tenant Energy Analytics Platform:</strong> monitoring hierarchy, drill-down analytics, comparisons, tariff tools and reusable charts, tables, maps and CSV export.</li><li><strong>Multi-Tenant Dashboard Builder:</strong> no-code dashboard composition with tenant-scoped data and persisted layouts.</li><li><strong>Enterprise Management Platform:</strong> hierarchical organizations, multi-level RBAC, JWT and two-factor authentication.</li><li><strong>Live Asset Tracking:</strong> real-time device location and status interfaces using MQTT and BLE.</li></ul>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Skills</summary>
+          <div class="accordion-content">
+            <p><strong>Languages:</strong> JavaScript (ES6+), HTML5, CSS3, SQL</p>
+            <p><strong>Front end:</strong> React.js, React Native, Flutter, Tailwind CSS, Bootstrap, component libraries</p>
+            <p><strong>Back end:</strong> Node.js, Express.js, Fastify, REST API design, Prisma ORM, authentication (2FA)</p>
+            <p><strong>Databases:</strong> PostgreSQL, MySQL, MongoDB</p>
+            <p><strong>Architecture:</strong> Multi-tenancy, RBAC, real-time data (MQTT), performance optimization</p>
+            <p><strong>Tools:</strong> Git, GitHub, VS Code</p>
+          </div>
+        </details>
+        <details class="accordion">
+          <summary>Experience</summary>
+          <div class="accordion-content">
+            <h3>Front-End Developer · Tranquility IoT and Big Data Solutions</h3><p>Kollam · Oct 2025–Present</p>
+            <ul><li>Own front-end architecture for enterprise products, including a multi-tenant monitoring platform with organization hierarchies, RBAC and two-factor authentication.</li><li>Build real-time interfaces on MQTT streams and REST APIs, tuned for continuously updating data.</li><li>Established shared components, lazy loading and code splitting; define API contracts and data models with backend engineers.</li></ul>
+            <h3>Front-End Developer · SimplifyAgri Pvt Ltd</h3><p>Palakkad · Apr 2024–Sep 2025</p>
+            <ul><li>Delivered responsive web and mobile applications for farmers, supervisors and service providers, including QR-based inventory management.</li><li>Built live analytics dashboards, contributed to the VFPCK web and mobile platform, integrated AI-assisted chatbot interfaces and reusable UI modules.</li></ul>
+            <h3>React Developer · ERE Business Solutions</h3><p>Calicut · Dec 2023–Apr 2024</p>
+            <ul><li>Built responsive React and Tailwind applications; improved load times with code splitting, lazy loading and tree shaking.</li><li>Shipped SEO-friendly applications with design and backend teams.</li></ul>
+            <h3>Front-End Developer · Gediesapps Pvt Ltd</h3><p>Trissur · Sep 2022–Jan 2023</p>
+            <ul><li>Developed CRM modules for legal professionals, including case management and client administration.</li><li>Integrated REST APIs with reusable React components and tuned performance.</li></ul>
+          </div>
+        </details>
+        <div class="download-row"><a class="download" href="Ashokkumar.A.pdf" download>Download CV</a></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const card = document.getElementById('profileCard');
+    const backFace = document.querySelector('.card-back');
+    const frontFace = document.querySelector('.card-front');
+    const toggles = [document.getElementById('themeToggle'), document.getElementById('themeToggleBack')];
+    const label = document.getElementById('themeLabel');
+    const icon = document.getElementById('themeIcon');
+    const savedTheme = localStorage.getItem('profile-card-theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    function setTheme(theme) {
+      const isDark = theme === 'dark';
+      root.dataset.theme = isDark ? 'dark' : 'light';
+      toggles.forEach((toggle) => {
+        toggle.setAttribute('aria-pressed', String(isDark));
+        toggle.setAttribute('aria-label', `Switch to ${isDark ? 'light' : 'dark'} mode`);
+      });
+      label.textContent = isDark ? 'Light mode' : 'Dark mode';
+      icon.textContent = isDark ? '☀' : '☾';
+      document.getElementById('themeIconBack').textContent = isDark ? '☀' : '☾';
+      document.querySelector('meta[name="theme-color"]').content = isDark ? '#0b1726' : '#f7f5ef';
+    }
+
+    setTheme(savedTheme || (prefersDark ? 'dark' : 'light'));
+    function flipCard(showBack) {
+      card.classList.toggle('is-flipped', showBack);
+      backFace.inert = !showBack;
+      frontFace.inert = showBack;
+      backFace.setAttribute('aria-hidden', String(!showBack));
+      frontFace.setAttribute('aria-hidden', String(showBack));
+      updateCardHeight();
+    }
+    function updateCardHeight() {
+      const activeFace = card.classList.contains('is-flipped') ? backFace : frontFace;
+      card.querySelector('.card-inner').style.height = `${activeFace.getBoundingClientRect().height}px`;
+    }
+    document.getElementById('viewMore').addEventListener('click', () => flipCard(true));
+    document.getElementById('backButton').addEventListener('click', () => flipCard(false));
+    card.querySelectorAll('.accordion').forEach((section) => section.addEventListener('toggle', updateCardHeight));
+    window.addEventListener('resize', updateCardHeight);
+    requestAnimationFrame(updateCardHeight);
+    toggles.forEach((toggle) => toggle.addEventListener('click', () => {
+      const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(next);
+      localStorage.setItem('profile-card-theme', next);
+    }));
+  </script>
+</body>
+</html>
